@@ -4,12 +4,12 @@
 
 Fetch any URL from inside the Umbraco backoffice and see **exactly** what a search engine or browser sees — redirect chain, response headers, HTML source, and a full static analysis including a **composite SEO score**.
 
-Supports **Umbraco 16, 17 and 18**.
+Supports **Umbraco 17 and 18**.
 
 [![NuGet](https://img.shields.io/nuget/v/uTPro.Feature.UrlViewer.svg)](https://www.nuget.org/packages/uTPro.Feature.UrlViewer)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/uTPro.Feature.UrlViewer.svg)](https://www.nuget.org/packages/uTPro.Feature.UrlViewer)
 [![Umbraco Marketplace](https://img.shields.io/badge/Umbraco-Marketplace-blue)](https://marketplace.umbraco.com/package/utpro.feature.urlviewer)
-[![Umbraco 16+](https://img.shields.io/badge/Umbraco-16%2B-3544B1)](https://umbraco.com)
+[![Umbraco 17 | 18](https://img.shields.io/badge/Umbraco-17%20%7C%2018-3544B1)](https://umbraco.com)
 [![License: Free (proprietary)](https://img.shields.io/badge/License-Free%20(proprietary)-green.svg)](LICENSE.txt)
 
 ![uTPro URL Viewer for Umbraco](https://raw.githubusercontent.com/T4VN/uTPro.Feature.UrlViewer/refs/heads/main/Images/Screenshots/3.0.0/ScanUrl.png)
@@ -39,7 +39,7 @@ Enter any URL, pick the scheme (HTTP/HTTPS), user agent and referrer, then fetch
 
 ### REST API
 
-Every fetch is also available as an authenticated JSON API (`POST /umbraco/management/api/v1/utpro/url-viewer/fetch`) — useful for CI pipelines or external tooling. The response includes the full `analysis.audit` object and the `seoScore`. Two companion endpoints: `POST …/compare` (fetch as both Googlebot UAs and return both summaries side by side) and `GET/DELETE …/history` (read or clear the fetch history).
+Every fetch is also available as an authenticated JSON API (`POST /umbraco/management/api/v1/utpro/url-viewer/fetch`) - useful for CI pipelines or external tooling. The `/fetch` response includes the full `analysis.audit` object with the composite score at `analysis.audit.score.total`. Companion endpoints under the same base path: `POST .../compare` (fetch as both Googlebot UAs and return both summaries side by side, each with top-level `seoScore`), `GET/DELETE .../history` (read or clear the fetch history, with top-level `seoScore` per entry), `GET .../user-agents` (list available user-agent presets), and `GET .../referrers` (list available referrer presets).
 
 ## Architecture
 
